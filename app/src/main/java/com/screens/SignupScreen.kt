@@ -88,7 +88,7 @@ fun SignupScreen(modifier: Modifier, navController: NavHostController,authViewMo
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_launcher_background), // Replace with your logo asset
+                painter = painterResource(id = R.drawable.logo_newtrace), // Replace with your logo asset
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(36.dp)
@@ -110,7 +110,7 @@ fun SignupScreen(modifier: Modifier, navController: NavHostController,authViewMo
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
-                .padding(start = 16.dp)
+                .padding(start = 20.dp)
                 .align(Alignment.Start)
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -118,7 +118,13 @@ fun SignupScreen(modifier: Modifier, navController: NavHostController,authViewMo
             value = email,
             onValueChange = { email = it },
             placeholder = { Text("your.email@example.com") },
-          //  leadingIcon = { Icon(Icons.Default.Email, null) },
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(id = R.drawable.email_icon),
+                    contentDescription = "Email",
+                    modifier = Modifier.size(20.dp)
+                )
+            },
             modifier = Modifier
                 .fillMaxWidth(0.9f)
         )
@@ -130,7 +136,7 @@ fun SignupScreen(modifier: Modifier, navController: NavHostController,authViewMo
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
-                .padding(start = 16.dp)
+                .padding(start = 20.dp)
                 .align(Alignment.Start)
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -138,7 +144,13 @@ fun SignupScreen(modifier: Modifier, navController: NavHostController,authViewMo
             value = password,
             onValueChange = { password = it },
             placeholder = { Text("Create a password") },
-          //  leadingIcon = { Icon(Icons.Default.Lock, null) },
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(id = R.drawable.password_icon),
+                    contentDescription = "Email",
+                    modifier = Modifier.size(20.dp)
+                )
+            },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier
                 .fillMaxWidth(0.9f)
@@ -151,7 +163,7 @@ fun SignupScreen(modifier: Modifier, navController: NavHostController,authViewMo
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
-                .padding(start = 16.dp)
+                .padding(start = 20.dp)
                 .align(Alignment.Start)
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -159,7 +171,13 @@ fun SignupScreen(modifier: Modifier, navController: NavHostController,authViewMo
             value = confirmPassword,
             onValueChange = { confirmPassword = it },
             placeholder = { Text("Confirm your password") },
-         //   leadingIcon = { Icon(Icons.Default.Lock, null) },
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(id = R.drawable.password_icon),
+                    contentDescription = "Email",
+                    modifier = Modifier.size(20.dp)
+                )
+            },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier
                 .fillMaxWidth(0.9f)
@@ -173,18 +191,26 @@ fun SignupScreen(modifier: Modifier, navController: NavHostController,authViewMo
                 .fillMaxWidth(0.9f)
                 .height(50.dp)
                 .width(20.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.Transparent,
+                disabledContainerColor = Color.LightGray.copy(alpha = 0.6f),
+                disabledContentColor = Color.White.copy(alpha = 0.6f)
+            ),
             contentPadding = PaddingValues(),
             shape = RoundedCornerShape(14.dp)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(buttonGradient, shape = RoundedCornerShape(14.dp)),
+                    .background(brush = if (authState.value == AuthState.Loading)
+                        Brush.linearGradient(listOf(Color.LightGray, Color.Gray))
+                    else
+                        buttonGradient,
+                        shape = RoundedCornerShape(14.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Sign Up",
+                    text = if (authState.value == AuthState.Loading) "Signing in..." else "Sign Up",
                     color = Color.White,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold

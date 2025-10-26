@@ -6,10 +6,9 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.practice.newstrace.routes
-import com.practice.newstrace.routes.HomeScreen
 import com.screens.HomeScreen
 import com.screens.LoginScreen
+import com.screens.ProfileScreen
 import com.screens.SignupScreen
 
 @Composable
@@ -26,6 +25,9 @@ fun MyNavigation(modifier: Modifier = Modifier,authViewModel: AuthViewModel,scra
         }
         composable(routes.HomeScreen){
             HomeScreen(modifier,navController, scrapeViewModel)
+        }
+        composable(routes.ProfileScreen){
+            ProfileScreen(modifier,navController,authViewModel)
         }
 
     })

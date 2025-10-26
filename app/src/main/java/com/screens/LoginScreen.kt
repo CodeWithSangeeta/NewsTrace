@@ -1,7 +1,11 @@
 package com.screens
 
 import android.R.attr.enabled
+import android.app.Activity
+import android.util.Log
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,6 +49,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.common.api.ApiException
 import com.practice.newstrace.AuthState
 import com.practice.newstrace.AuthViewModel
 import com.practice.newstrace.R
@@ -72,6 +78,40 @@ fun LoginScreen(modifier: Modifier, navController: NavHostController,authViewMod
             else -> Unit
         }
     }
+    //Google sign in Authentication
+    val webClientId = "480571005751-66oll17rg1flvi30th7fo00sevmnvms7.apps.googleusercontent.com"
+    LaunchedEffect(Unit) {
+        authViewModel.initGoogleSignIn(context, webClientId)
+    }
+    LaunchedEffect(authState.value) {
+        when(authState.value) {
+            is AuthState.Authenticated -> navController.navigate(routes.HomeScreen)
+            is AuthState.Error -> Toast.makeText(context,
+                (authState.value as AuthState.Error).message, Toast.LENGTH_SHORT).show()
+            else -> Unit
+        }
+    }
+
+
+// 🔹 Step 1: Launcher to handle Google Sign-In result
+    val launcher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+            try {
+                val account = task.getResult(ApiException::class.java)
+                account?.idToken?.let { token ->
+                    authViewModel.firebaseAuthWithGoogle(token)
+                }
+            } catch (e: ApiException) {
+                Log.e("GoogleSignIn", "Error: ${e.message}")
+            }
+        }
+    }
+
+
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -87,7 +127,7 @@ fun LoginScreen(modifier: Modifier, navController: NavHostController,authViewMod
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_launcher_background), // Replace with your logo asset
+                painter = painterResource(id = R.drawable.logo_newtrace),
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(36.dp)
@@ -118,9 +158,9 @@ fun LoginScreen(modifier: Modifier, navController: NavHostController,authViewMod
             placeholder = { Text("your.email@example.com") },
             leadingIcon = {
                 Icon(
-                    painter = painterResource(id = R.drawable.password_icon),
+                    painter = painterResource(id = R.drawable.email_icon),
                     contentDescription = "Email",
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             },
             modifier = Modifier
@@ -167,18 +207,27 @@ fun LoginScreen(modifier: Modifier, navController: NavHostController,authViewMod
                 .fillMaxWidth(0.9f)
                 .height(50.dp)
                 .width(20.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.Transparent,
+                disabledContainerColor = Color.LightGray.copy(alpha = 0.6f),
+                disabledContentColor = Color.White.copy(alpha = 0.6f)
+            ),
             contentPadding = PaddingValues(),
             shape = RoundedCornerShape(14.dp)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(buttonGradient, shape = RoundedCornerShape(14.dp)),
+                    .background(
+                        brush = if (authState.value == AuthState.Loading)
+                            Brush.linearGradient(listOf(Color.LightGray, Color.Gray))
+                        else
+                            buttonGradient,
+                        shape = RoundedCornerShape(14.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Login",
+                    text = if (authState.value == AuthState.Loading) "Logging in..." else "Login",
                     color = Color.White,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
@@ -203,7 +252,8 @@ fun LoginScreen(modifier: Modifier, navController: NavHostController,authViewMod
         }
         Spacer(modifier = Modifier.height(20.dp))
         OutlinedButton(
-            onClick = { /* Handle Google Sign-In */ },
+            onClick = { val signInIntent = authViewModel.googleSignInClient.signInIntent
+                launcher.launch(signInIntent)},
             modifier = Modifier
                 .fillMaxWidth(0.9f)
                 .height(50.dp),

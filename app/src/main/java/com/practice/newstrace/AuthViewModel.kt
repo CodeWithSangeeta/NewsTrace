@@ -6,6 +6,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.practice.newstrace.AuthState
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.firebase.auth.FirebaseAuth
@@ -23,7 +25,7 @@ class AuthViewModel : ViewModel() {
     val authState : LiveData<AuthState> = _authState
 
 //    //for google-sign-in
-//    lateinit var googleSignInClient: GoogleSignInClient
+   lateinit var googleSignInClient: GoogleSignInClient
 
 
     init {
@@ -74,31 +76,31 @@ class AuthViewModel : ViewModel() {
         }
     }
 
-//    fun signout(){
-//        auth.signOut()
-//        // 2️⃣ Sign out from Google
-//        googleSignInClient.signOut().addOnCompleteListener {
-//            Log.d("SignOut", "Google Sign-out completed")
-//        }
-//
-//        // Optional: revoke access (forces account selection next time)
-//        googleSignInClient.revokeAccess().addOnCompleteListener {
-//            Log.d("SignOut", "Google access revoked")
-//        }
-//
-//        _authState.value = AuthState.Unauthenticated
-//    }
+    fun signout(){
+        auth.signOut()
+        // 2️⃣ Sign out from Google
+        googleSignInClient.signOut().addOnCompleteListener {
+            Log.d("SignOut", "Google Sign-out completed")
+        }
+
+        // Optional: revoke access (forces account selection next time)
+        googleSignInClient.revokeAccess().addOnCompleteListener {
+            Log.d("SignOut", "Google access revoked")
+        }
+
+        _authState.value = AuthState.Unauthenticated
+    }
 
 
-//    // Google SignIn client
-//    fun initGoogleSignIn(context: Context, webClientId: String) {
-//        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-//            .requestIdToken(webClientId)  // Web client ID from Firebase
-//            .requestEmail()
-//            .build()
-//
-//        googleSignInClient = GoogleSignIn.getClient(context, gso)
-//    }
+    // Google SignIn client
+    fun initGoogleSignIn(context: Context, webClientId: String) {
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(webClientId)  // Web client ID from Firebase
+            .requestEmail()
+            .build()
+
+        googleSignInClient = GoogleSignIn.getClient(context, gso)
+    }
 
 
     fun firebaseAuthWithGoogle(idToken: String) {

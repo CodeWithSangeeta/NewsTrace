@@ -15,9 +15,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -26,10 +27,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.practice.newstrace.AuthViewModel
 
 
 @Composable
-fun ProfileScreen(navController: NavHostController /* pass your navController here */) {
+fun ProfileScreen(
+    navController: Modifier, /* pass your navController here */
+    navController1: NavHostController,
+    authViewModel: AuthViewModel
+) {
+    val selectedIndex = remember { mutableStateOf(2) }
     Scaffold(
         topBar = {
             Box(
@@ -40,7 +47,7 @@ fun ProfileScreen(navController: NavHostController /* pass your navController he
                 contentAlignment = Alignment.TopStart
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.White)
                     }
                     Text("Profile", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
@@ -125,49 +132,49 @@ fun ProfileScreen(navController: NavHostController /* pass your navController he
                         icon = Icons.Default.Person,
                         title = "Edit Profile",
                         subtitle = "Update your personal information"
-                    ) { navController.navigate("editProfileRoute") }
+                    ) { }
                 }
                 item {
                     ProfileMenuItem(
                         icon = Icons.Default.Notifications,
                         title = "Notifications",
                         subtitle = "Manage your notification preferences"
-                    ) { navController.navigate("notificationsRoute") }
+                    ) { }
                 }
                 item {
                     ProfileMenuItem(
                         icon = Icons.Default.Security,
                         title = "Privacy & Security",
                         subtitle = "Control your privacy settings"
-                    ) { navController.navigate("privacyRoute") }
+                    ) {}
                 }
                 item {
                     ProfileMenuItem(
                         icon = Icons.Default.Star,
                         title = "Subscription",
                         subtitle = "Manage your plan and billing"
-                    ) { navController.navigate("subscriptionRoute") }
+                    ) {}
                 }
                 item {
                     ProfileMenuItem(
                         icon = Icons.Default.Info,
                         title = "Help & Support",
                         subtitle = "Get help and contact support"
-                    ) { navController.navigate("helpRoute") }
+                    ) {}
                 }
                 item {
                     ProfileMenuItem(
                         icon = Icons.Default.List,
                         title = "Terms & Privacy",
                         subtitle = "Read our terms and privacy policy"
-                    ) { navController.navigate("privacyPolicyRoute") }
+                    ) {}
                 }
                 item {
                     ProfileMenuItem(
                         icon = Icons.Default.Settings,
                         title = "Settings",
                         subtitle = null
-                    ) { navController.navigate("settingsRoute") }
+                    ) {}
                 }
                 item {
                     ProfileMenuItem(
@@ -191,6 +198,8 @@ fun ProfileScreen(navController: NavHostController /* pass your navController he
         }
     }
 }
+
+
 
 @Composable
 fun ProfileMenuItem(

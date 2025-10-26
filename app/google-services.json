@@ -12,7 +12,20 @@
           "package_name": "com.practice.newstrace"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "480571005751-temhk9k6fq8o6s5j55n3dapet67pm9ar.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.practice.newstrace",
+            "certificate_hash": "ef22cb9c0651dcab92e0d0ed3f95bfaca52ae19f"
+          }
+        },
+        {
+          "client_id": "480571005751-66oll17rg1flvi30th7fo00sevmnvms7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCdWgWh99kMWWcgJGxTV-XJ6BDO7T2zP54"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "480571005751-66oll17rg1flvi30th7fo00sevmnvms7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
