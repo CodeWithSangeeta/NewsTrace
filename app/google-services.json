@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "480571005751",
+    "project_id": "newstrace-159e2",
+    "storage_bucket": "newstrace-159e2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:480571005751:android:889966cdfdb507c6c998b2",
+        "android_client_info": {
+          "package_name": "com.practice.newstrace"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdWgWh99kMWWcgJGxTV-XJ6BDO7T2zP54"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
